@@ -1,6 +1,14 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% block sidenav %}
+    {% for item in item_list %}
+        <li>
+            <a href="{{ item.link }}">{{ item.item }}</a>
+        </li>
+    {% endfor %}
+{% endblock sidenav %}
+
 {% block content %}
 
 <div class="find-books">
@@ -14,6 +22,7 @@
             type="text"
             name="search"
             placeholder="Enter a book title..."
+            value="{{ search_query }}"
         >
 
         <button type="submit">Search</button>
@@ -21,7 +30,15 @@
 
     <h2>Search Results</h2>
 
-    <p>Search results will appear here.</p>
+    {% for book in books %}
+        <p>
+            <a href="{% url 'book_detail' book.id %}">
+                {{ book.name }}
+            </a>
+        </p>
+    {% empty %}
+        <p>No books found. Try another title.</p>
+    {% endfor %}
 
 </div>
 
