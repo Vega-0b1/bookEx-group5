@@ -11,7 +11,7 @@
 
 {% block content %}
    <h1>My Books</h1>
-   <table border="2" >
+   <table class="table table-hover align-middle">
       <tr>
           <th>
               Book Name
@@ -38,16 +38,14 @@
             {{ book.username }}
          </td>
          <td>
-               <a href="book_delete/{{ book.id }}">
-                   <img src="{% static 'delete_button.jpg' %}" width="100" />
-               </a>
+               <a class="btn btn-outline-danger btn-sm" href="book_delete/{{ book.id }}">Delete</a>
          </td>
       </tr>
    {% endfor %}
    </table>
 
    <h1>My Favorites</h1>
-   <table border="2" >
+   <table class="table table-hover align-middle">
       <tr>
           <th>
               Book Name
