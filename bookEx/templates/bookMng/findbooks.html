@@ -1,1 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
 
+{% block content %}
+
+<div class="find-books">
+
+    <h1>Search Books</h1>
+
+    <p>Search our collection by book title.</p>
+
+    <form method="GET">
+        <input
+            type="text"
+            name="search"
+            placeholder="Enter a book title..."
+        >
+
+        <button type="submit">Search</button>
+    </form>
+
+    <h2>Search Results</h2>
+
+    <p>Search results will appear here.</p>
+
+</div>
+
+{% endblock content %}
