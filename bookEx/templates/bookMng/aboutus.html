@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block sidenav %}
+    {% for item in item_list %}
+        <li>
+            <a href="{{ item.link }}">{{ item.item }}</a>
+        </li>
+    {% endfor %}
+{% endblock sidenav %}
+
+{% block content %}
+    <h1>About This Project</h1>
+
+    <p>
+        Book Exchange System is our software engineering class project,
+        developed over the course of the semester.
+    </p>
+
+    <h2>Purpose</h2>
+    <p>
+        The website lets users post books with details such as the name, price,
+        picture, and website link, and browse books posted by others.
+    </p>
+
+    <h2>How It Works</h2>
+    <ol>
+        <li>Users post a book with its details and picture.</li>
+        <li>Other users browse the listings and view each book’s details.</li>
+        <li>Users can manage or delete books they have posted.</li>
+    </ol>
+
+    <h2>Our Team</h2>
+    <p>
+        This project was created by Alberto Sanchez, James Manlapaz, Juan Vega,
+        Princess Moran, Simon Tang, and Xitlaly Magallon.
+
+    </p>
+    <p>
+    <br>
+
+        <a href="{% url 'displaybooks' %}">Explore our book collection →</a>
+    </p>
+{% endblock content %}

@@ -11,5 +11,6 @@ urlpatterns = [
     path('toggle_favorite/<int:book_id>', views.toggle_favorite, name = 'toggle_favorite'),
     path('rate/<int:book_id>', views.rate, name='rate'),
     path('findbooks/', views.findbooks, name='findbooks'),
+    path('aboutus', views.aboutus, name='aboutus'),
 ]
 

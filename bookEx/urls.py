@@ -30,4 +30,5 @@ urlpatterns = [
          name='register-success'),
     path('register', Register.as_view(), name='register'),
     path('', include('django.contrib.auth.urls')),
+
 ]
