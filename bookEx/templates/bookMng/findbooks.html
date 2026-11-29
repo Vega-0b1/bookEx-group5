@@ -28,10 +28,29 @@
         <button type="submit">Search</button>
     </form>
 
-    <h2>Search Results</h2>
+   <h2>Search Results</h2>
+
+<div class="book-results">
 
     {% for book in books %}
-        <p>
+        <div class="book-card">
+
+            <h3>{{ book.name }}</h3>
+
+            <p>Price: ${{ book.price }}</p>
+
+            <a href="{% url 'book_detail' book.id %}">
+                View Details
+            </a>
+
+        </div>
+
+    {% empty %}
+        <p>No books found. Try another title.</p>
+
+    {% endfor %}
+
+</div>
             <a href="{% url 'book_detail' book.id %}">
                 {{ book.name }}
             </a>
