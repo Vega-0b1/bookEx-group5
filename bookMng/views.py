@@ -198,3 +198,23 @@ def rate(request, book_id):
             'existing_rating': existing_rating,
         }
     )
+
+def findbooks(request):
+    search_query = request.GET.get('search', '')
+
+    if search_query:
+        books = Book.objects.filter(
+            name__icontains=search_query
+        )
+    else:
+        books = Book.objects.none()
+
+    return render(
+        request,
+        'bookMng/findbooks.html',
+        {
+            'books': books,
+            'search_query': search_query,
+            'item_list': MainMenu.objects.all()
+        }
+    )
