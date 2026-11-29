@@ -29,7 +29,8 @@
     </form>
 
     <h2>Search Results</h2>
-
+<p>Search term: {{ search_query }}</p>
+<p>Number of books: {{ books|length }}</p>
     {% for book in books %}
         <div class="book-card">
             <h3>{{ book.name }}</h3>
