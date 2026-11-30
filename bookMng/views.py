@@ -223,3 +223,43 @@ def aboutus(request):
     return render(request, 'bookMng/aboutus.html', {
         'item_list': MainMenu.objects.all()
     })
+
+def add_to_cart(request, book_id):
+    get_object_or_404(Book, id=book_id)
+    cart = request.session.get('cart', [])
+    if book_id not in cart:
+        cart.append(book_id)
+    request.session['cart'] = cart
+    return redirect('view_cart')
+
+
+def view_cart(request):
+    cart = request.session.get('cart', [])
+    cart_books = Book.objects.filter(id__in=cart)
+    total_price = 0
+    for b in cart_books:
+        b.pic_path = b.picture.url[14:]
+        total_price += b.price
+
+    return render(
+        request,
+        'bookMng/cart.html',
+        {
+            'item_list': MainMenu.objects.all(),
+            'cart_books': cart_books,
+            'total_price': total_price,
+        }
+    )
+
+
+def remove_from_cart(request, book_id):
+    cart = request.session.get('cart', [])
+    if book_id in cart:
+        cart.remove(book_id)
+    request.session['cart'] = cart
+    return redirect('view_cart')
+
+
+def clear_cart(request):
+    request.session['cart'] = []
+    return redirect('view_cart')
