@@ -1,14 +1,32 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block sidenav %}
-   {% for item in item_list %}
-      <li>
-        <a href="{{ item.link }}">  {{ item.item }} </a>
-      </li>
-   {% endfor %}
-{% endblock sidenav %}
-
 {% block content %}
-   <h1>Welcome to Book Exchange System</h1>
+   <section class="hero">
+      <h1>Book Exchange</h1>
+      <p>Post the books you're done with, find your next read, and keep track of the ones you love.</p>
+      <div class="d-flex gap-2 mt-4">
+         <a class="btn btn-success btn-lg" href="{% url 'displaybooks' %}">Browse books</a>
+         <a class="btn btn-outline-success btn-lg" href="{% url 'postbook' %}">Post a book</a>
+      </div>
+   </section>
+
+   <h2 class="h4 mb-3">Recently posted</h2>
+   {% if recent_books %}
+      <div class="row row-cols-3 g-4">
+         {% for book in recent_books %}
+            <div class="col">
+               <a class="book-card d-block" href="{% url 'book_detail' book.id %}">
+                  <img src="{% static book.pic_path %}" alt="{{ book.name }}">
+                  <div class="p-3">
+                     <div class="fw-semibold">{{ book.name }}</div>
+                     <div class="text-secondary">${{ book.price }}</div>
+                  </div>
+               </a>
+            </div>
+         {% endfor %}
+      </div>
+   {% else %}
+      <p class="text-secondary">No books have been posted yet.</p>
+   {% endif %}
 {% endblock content %}

@@ -11,46 +11,53 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
 
-    <!-- Top Banner -->
-    <nav class="navbar navbar-dark bg-brand px-4">
-        <span class="navbar-brand fw-semibold">Book Exchange</span>
-        <div class="d-flex align-items-center gap-3 text-white">
+    <!-- Top navigation: brand, menu links (Home first), then cart and account -->
+    <nav class="topnav">
+        <a class="brand" href="/">Book Exchange</a>
+
+        <ul class="nav-links">
+            {% if item_list %}
+                {% for item in item_list %}
+                    {% if item.link == "/" %}
+                        <li><a href="{{ item.link }}" class="{% if request.path == item.link %}active{% endif %}">{{ item.item }}</a></li>
+                    {% endif %}
+                {% endfor %}
+                {% for item in item_list %}
+                    {% if item.link != "/" %}
+                        <li><a href="{{ item.link }}" class="{% if request.path == item.link %}active{% endif %}">{{ item.item }}</a></li>
+                    {% endif %}
+                {% endfor %}
+            {% else %}
+                <li><a href="/">Home</a></li>
+            {% endif %}
+        </ul>
+
+        <div class="nav-account">
+            {% url 'view_cart' as cart_url %}
+            <a href="{{ cart_url }}" class="cart-link {% if request.path == cart_url %}active{% endif %}">
+                Cart
+                {% with cart_count=request.session.cart|length %}
+                    {% if cart_count %}<span class="cart-count">{{ cart_count }}</span>{% endif %}
+                {% endwith %}
+            </a>
             {% if user.is_authenticated %}
-                <span>{{ user.username }}</span>
+                <span class="username">{{ user.username }}</span>
                 <form action="{% url 'logout' %}?next=/" method="post" class="m-0">
                     {% csrf_token %}
-                    <button type="submit" class="btn btn-outline-light btn-sm">Log out</button>
+                    <button type="submit" class="btn btn-outline-secondary btn-sm">Log out</button>
                 </form>
             {% else %}
-                <span>Not logged in</span>
-                <a class="btn btn-outline-light btn-sm" href="{% url 'login' %}?next=/">Log in</a>
+                <a class="btn btn-success btn-sm" href="{% url 'login' %}?next=/">Log in</a>
             {% endif %}
         </div>
     </nav>
 
-    <!-- Main Layout -->
-    <div class="d-flex flex-grow-1">
-
-        <!-- Left Menu -->
-        <nav class="sidebar p-3">
-            <ul class="nav flex-column">
-                {% block sidenav %}
-                    Menu Items
-                {% endblock sidenav %}
-            <li>
-                <a href="{% url 'view_cart' %}">Shopping Cart</a>
-            </li>
-            </ul>
-        </nav>
-
-        <!-- Right Main Content -->
-        <main class="flex-grow-1 p-4">
-            {% block content %}
-               <h1>This is Base Main Content</h1>
-            {% endblock content %}
-        </main>
-
-    </div>
+    <!-- Main Content -->
+    <main class="page flex-grow-1">
+        {% block content %}
+           <h1>This is Base Main Content</h1>
+        {% endblock content %}
+    </main>
 
     <!-- Bottom Footer -->
     <footer class="footer-brand text-center py-3 small">
