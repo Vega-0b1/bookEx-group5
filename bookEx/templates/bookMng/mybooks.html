@@ -14,6 +14,9 @@
    <table class="table table-hover align-middle">
       <tr>
           <th>
+              Cover
+          </th>
+          <th>
               Book Name
           </th>
           <th>
@@ -29,10 +32,13 @@
    {% for book in books %}
        <tr>
          <td>
+             <img src="{% static book.pic_path %}" alt="{{ book.name }}" class="thumb" />
+         </td>
+         <td>
                <a href="book_detail/{{ book.id }}">  {{ book.name }} </a>
          </td>
          <td>
-            {{ book.price }}
+            ${{ book.price }}
          </td>
           <td>
             {{ book.username }}
@@ -48,6 +54,9 @@
    <table class="table table-hover align-middle">
       <tr>
           <th>
+              Cover
+          </th>
+          <th>
               Book Name
           </th>
           <th>
@@ -60,10 +69,13 @@
    {% for book in favorites %}
        <tr>
          <td>
+             <img src="{% static book.pic_path %}" alt="{{ book.name }}" class="thumb" />
+         </td>
+         <td>
                <a href="book_detail/{{ book.id }}">  {{ book.name }} </a>
          </td>
          <td>
-            {{ book.price }}
+            ${{ book.price }}
          </td>
           <td>
             {{ book.username }}

@@ -97,12 +97,15 @@ def mybooks(request):
     books = Book.objects.filter(username=request.user)
     for b in books:
         b.pic_path = b.picture.url[14:]
+    favorites = Book.objects.filter(favorite__user=request.user)
+    for b in favorites:
+        b.pic_path = b.picture.url[14:]
     return render(request,
                   'bookMng/mybooks.html',
                   {
                       'item_list': MainMenu.objects.all(),
                       'books': books,
-                      'favorites': Book.objects.filter(favorite__user=request.user),
+                      'favorites': favorites,
                   })
 
 
@@ -212,6 +215,8 @@ def findbooks(request):
         )
     else:
         books = Book.objects.none()
+    for b in books:
+        b.pic_path = b.picture.url[14:]
 
     return render(
         request,
