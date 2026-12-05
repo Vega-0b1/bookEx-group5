@@ -170,3 +170,22 @@ table + h1 {
     object-fit: contain;
     background: #f1f5f9;
 }
+
+/* Favorite button: heart toggle */
+.fav-btn {
+    --bs-btn-color: #475569;
+    --bs-btn-border-color: #cbd5e1;
+    --bs-btn-hover-color: #e11d48;
+    --bs-btn-hover-border-color: #fda4af;
+    --bs-btn-hover-bg: #fff1f2;
+    --bs-btn-active-color: #e11d48;
+    --bs-btn-active-bg: #fff1f2;
+    --bs-btn-active-border-color: #fda4af;
+    background: #ffffff;
+}
+
+.fav-btn.is-fav {
+    --bs-btn-color: #e11d48;
+    --bs-btn-border-color: #fda4af;
+    background: #fff1f2;
+}

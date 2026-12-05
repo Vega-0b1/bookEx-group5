@@ -51,6 +51,7 @@
    </table>
 
    <h1>My Favorites</h1>
+   {% if favorites %}
    <table class="table table-hover align-middle">
       <tr>
           <th>
@@ -83,4 +84,7 @@
       </tr>
    {% endfor %}
    </table>
+   {% else %}
+   <p class="text-secondary">No favorites yet. Click ♡ Favorite on any book to save it here.</p>
+   {% endif %}
 {% endblock content %}

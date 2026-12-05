@@ -49,20 +49,19 @@
             {{ book.publishdate }}
          </td>
            <td>
-               {{ book.web }}
+               {% if book.web %}<a href="{{ book.web }}" target="_blank" rel="noopener noreferrer">{{ book.web }}</a>{% endif %}
            </td>
       </tr>
    </table>
-    {% if user.is_authenticated %}
-    <form method = "post" action="{% url 'toggle_favorite' book.id %}" class="mb-3">
-    {% csrf_token %}
-    <button type = "submit" class="btn {% if is_favorite %}btn-success{% else %}btn-outline-success{% endif %}">{% if is_favorite %}Favorited{% else %}Favorite{% endif %}</button>
-    </form>
-    {% endif %}
-
-   <p>
-       <a class="btn btn-success" href="{% url 'rate' book.id %}">Rate this book</a>
-   <a class="btn btn-success" href="{% url 'add_to_cart' book.id %}">Add to Cart</a>
-   </p>
+   <div class="d-flex flex-wrap align-items-center gap-2">
+       <a class="btn btn-success" href="{% url 'add_to_cart' book.id %}">Add to Cart</a>
+       <a class="btn btn-outline-success" href="{% url 'rate' book.id %}">Rate this book</a>
+       {% if user.is_authenticated %}
+       <form method = "post" action="{% url 'toggle_favorite' book.id %}" class="m-0">
+       {% csrf_token %}
+       <button type = "submit" class="btn fav-btn {% if is_favorite %}is-fav{% endif %}">{% if is_favorite %}&#9829;&#xFE0E; Favorited{% else %}&#9825; Favorite{% endif %}</button>
+       </form>
+       {% endif %}
+   </div>
 
 {% endblock content %}
